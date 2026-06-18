@@ -1,26 +1,219 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
+  --background: #050505;
+  --foreground: #ffffff;
+  --dot-color: rgba(255, 255, 255, 0.18);
+  --border-color: rgba(255, 255, 255, 0.2);
+  --fade-edge: rgba(0, 0, 0, 0.85);
+}
+
+html.light {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111827;
+  --dot-color: rgba(17, 24, 39, 0.16);
+  --border-color: rgba(17, 24, 39, 0.2);
+  --fade-edge: rgba(255, 255, 255, 0.9);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      circle at center,
+      transparent 0%,
+      transparent 35%,
+      var(--fade-edge) 100%
+    ),
+    radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+
+  background-size:
+    cover,
+    18px 18px;
+
+  background-position: center, center;
+
+  background-repeat: no-repeat, repeat;
+}
+
+.dark-icon-fix {
+  filter: invert(1);
+}
+
+html.light .dark-icon-fix {
+  filter: none;
+}
+
+.icon-button {
+  border-color: var(--border-color);
+}
+
+.section-tab {
+  border-color: var(--border-color);
+  color: color-mix(in srgb, var(--foreground) 70%, transparent);
+}
+
+.section-tab:hover {
+  color: var(--foreground);
+}
+
+.section-tab-active {
+  color: var(--background);
+  border-color: var(--foreground);
+  background-color: var(--foreground);
+}
+
+.theme-color {
+  color: var(--foreground);
+  border-color: var(--border-color);
+}
+
+.tech-row-left {
+  animation: move-left 40s linear infinite alternate;
+}
+
+.tech-row-right {
+  animation: move-right 40s linear infinite alternate;
+}
+
+@keyframes move-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes move-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.tech-marquee-window {
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.tech-row-hover:hover .tech-row-left,
+.tech-row-hover:hover .tech-row-right {
+  animation-play-state: paused;
+}
+
+.project-preview {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.28),
+      transparent 28%
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.22) 0deg 8deg,
+      transparent 8deg 16deg
+    ),
+    #050505;
+}
+
+.project-preview::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  animation: project-spin 18s linear infinite;
+}
+
+.project-preview::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.25),
+    inset 0 0 30px rgba(255, 255, 255, 0.18);
+}
+
+.project-preview:hover::before {
+  animation-play-state: paused;
+}
+
+@keyframes project-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.project-preview {
+  position: relative;
+  overflow: hidden;
+  background: #050505;
+}
+
+.project-preview::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 18px,
+      rgba(255, 255, 255, 0.18) 18px 20px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.35),
+      transparent 32%
+    );
+  animation: project-sweep 10s linear infinite;
+}
+
+.project-preview::after {
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.25),
+    inset 0 0 30px rgba(255, 255, 255, 0.18);
+}
+
+.project-preview:hover::before {
+  animation-play-state: paused;
+}
+
+@keyframes project-sweep {
+  from {
+    transform: translateX(-12%) rotate(0deg);
+  }
+
+  to {
+    transform: translateX(12%) rotate(360deg);
+  }
 }

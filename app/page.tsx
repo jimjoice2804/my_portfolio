@@ -1,65 +1,93 @@
-import Image from "next/image";
+'use client';
+import Image from 'next/image';
+import Theme_toggle from '@/app/Components/theme-toggle';
+import Projects from '@/app/Components/Projects';
+import { useEffect } from 'react';
+import Portfolio_section from '@/app/Components/Portfolio_section';
+import Footer from '@/app/Components/Footer';
 
-export default function Home() {
+export default function Page() {
+  useEffect(() => {});
+  const socials = [
+    {
+      name: 'Twitter',
+      href: 'https://x.com/pebbels_init',
+      icons: '/social_media_logos/twitter.svg',
+    },
+    {
+      name: 'Github',
+      href: 'https://github.com/jimjoice2804',
+      icons: '/p_languages_assets/github.svg',
+    },
+    {
+      name: 'Email',
+      href: 'mailto:jimjoice28@gmail.com',
+      icons: '/social_media_logos/mail.svg',
+    },
+    {
+      name: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/jimmy-joice/',
+      icons: '/social_media_logos/linkedIn.svg',
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen flex  items-center justify-center flex-col p-10">
+      <main className="flex flex-col items-center text-center">
+        <div className="">
+          <Image
+            src="/myPhoto.jpeg"
+            alt="Jimmy joice's Photo"
+            width={160}
+            height={160}
+            className="grayscale border-solid rounded-full"
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <h1 className="font-bold text-4xl mt-4 mb-4">Jimmy Joice Kerketta</h1>
+          <h1 className="font-medium text-2xl text-[#9ca3af] mb-4">
+            Full-Stack Developer | Backend-Focused | TypeScript & Rust
+          </h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          {/* social media listings and light and night mode button */}
+          {socials.map((social) => (
+            <div key={social.name}>
+              <div>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border  p-2 transition hover:scale-105"
+                >
+                  <Image
+                    src={social.icons}
+                    width={20}
+                    height={20}
+                    alt=""
+                    className="h-5 w-5 dark-icon-fix"
+                  />
+                </a>
+              </div>
+            </div>
+          ))}
+          <Theme_toggle />
+        </div>
+        <div className="underline underline-offset-1">
+          {/* Address */}
+          <h1 className="font-mono tracking-tighter leading-7 font-light text-2xl mt-4 mb-4">
+            Jharkhand, India
+          </h1>
         </div>
       </main>
+      <div>
+        <Portfolio_section />
+        <Projects />
+      </div>
+      <div>
+        <footer>
+          <Footer />
+        </footer>
+      </div>
     </div>
   );
 }
